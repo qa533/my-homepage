@@ -6,7 +6,7 @@ services:
   proxy:
     image: nginx:1.27-alpine
     ports:
-      - "12345:80"
+      - "12312:80"
     volumes:
       - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:

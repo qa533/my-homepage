@@ -14,11 +14,11 @@
 
 \- 基础镜像：`nginx:1.27-alpine`
 
-\- 对外端口：`12345`
+\- 对外端口：`12312`
 
 
 
-> 说明：作业要求访问 `http://localhost:123456`，但 TCP 端口合法范围是 0–65535，`123456` 无法映射，Docker 会直接报错。因此统一使用 `12345` 作为宿主机端口。
+> 说明：作业要求访问 `http://localhost:123126`，但 TCP 端口合法范围是 0–65535，`123126` 无法映射，Docker 会直接报错。因此统一使用 `12312` 作为宿主机端口。
 
 
 
@@ -60,13 +60,13 @@ my-homepage/
 
 docker build -t mypage:v1 .
 
-docker run -d --name mypage -p 12345:80 mypage:v1
+docker run -d --name mypage -p 12312:80 mypage:v1
 
 ```
 
 
 
-浏览器访问 <http://localhost:12345>
+浏览器访问 <http://localhost:12312>
 
 
 
@@ -84,7 +84,7 @@ docker compose ps
 
 
 
-浏览器同样访问 <http://localhost:12345>，请求先到 proxy 容器，再由它转发给 web 容器。
+浏览器同样访问 <http://localhost:12312>，请求先到 proxy 容器，再由它转发给 web 容器。
 
 
 
@@ -154,11 +154,11 @@ nginx 是成熟的静态文件服务器，官方镜像维护规范、体积小�
 
 \- `EXPOSE 80` 只是写在镜像里的\*\*声明\*\*，告诉使用者“这个容器内部在 80 端口提供服务”，它不会让宿主机能访问。
 
-\- `docker run -p 12345:80` 才真正建立\*\*端口映射\*\*，把宿主机的 12345 转发到容器的 80，外部浏览器才能连上。
+\- `docker run -p 12312:80` 才真正建立\*\*端口映射\*\*，把宿主机的 12312 转发到容器的 80，外部浏览器才能连上。
 
 
 
-实际验证：只写 `EXPOSE` 时浏览器访问不到；加上 `-p` 之后 `docker ps` 的 PORTS 列出现 `0.0.0.0:12345->80/tcp`，页面才可以打开。
+实际验证：只写 `EXPOSE` 时浏览器访问不到；加上 `-p` 之后 `docker ps` 的 PORTS 列出现 `0.0.0.0:12312->80/tcp`，页面才可以打开。
 
 
 
@@ -288,7 +288,7 @@ services:
 
 &#x20;   ports:
 
-&#x20;     - "12345:80"
+&#x20;     - "12312:80"
 
 &#x20;   volumes:
 
@@ -340,7 +340,7 @@ Compose 是用一个 YAML 文件声明多个容器及其关系（镜像、端口
 
 
 
-\*\*只有 proxy 需要发布端口\*\*（`ports: 12345:80`），因为它是唯一对外的入口；web 只用 `expose: 80`，仅在容器网络内可见。
+\*\*只有 proxy 需要发布端口\*\*（`ports: 12312:80`），因为它是唯一对外的入口；web 只用 `expose: 80`，仅在容器网络内可见。
 
 
 
@@ -418,7 +418,7 @@ $ docker compose ps
 
 NAME                  IMAGE               SERVICE   STATUS    PORTS
 
-my-homepage-proxy-1   nginx:1.27-alpine   proxy     Up        0.0.0.0:12345->80/tcp
+my-homepage-proxy-1   nginx:1.27-alpine   proxy     Up        0.0.0.0:12312->80/tcp
 
 my-homepage-web-1     my-homepage-web     web       Up        80/tcp
 
